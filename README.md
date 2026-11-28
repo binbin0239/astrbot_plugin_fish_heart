@@ -438,7 +438,10 @@ async def fish_heart_remember(self, umo: str, text: str, ts: float | None = None
 说明：`memory_candidates` 是召回池大小，`memory_max_entries` 是最终进 prompt 的条数，两者独立；
 先按 `memory_min_score` 过滤，再按分数选 top N，并按 2000 字预算排版。
 
-#### 日志与排障
+#> 另有一个内部取舍常量 MIN_LEVEL=340：需要压缩时，如果按水位均到每条的额度低于 340 字，
+> 宁可少放一条，也不把每条压得太碎；它不是配置键，用户侧不需要改。
+
+### 日志与排障
 
 记忆桥接沿用插件自己的 logger，不新增配置键，也不单独写文件：
 
